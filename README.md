@@ -28,7 +28,7 @@ To keep **PolyEdge** available without compromising features, we distribute the 
 ## Quick Install: Chrome, Brave, Arc, Vivaldi or Edge (20 Seconds)
 
 1. **Download the latest release ZIP:**
-   - [**Download `polyedge-extension-v1.0.0.zip`**](https://github.com/dovafy-labs/polyedge-extension/releases/download/v1.0.0/polyedge-extension-v1.0.0.zip) (`119 KB`, Manifest V3)
+   - [**Download `polyedge-extension-v1.0.1.zip`**](https://github.com/dovafy-labs/polyedge-extension/releases/download/v1.0.1/polyedge-extension-v1.0.1.zip) (`119 KB`, Manifest V3)
    - Extract the ZIP into a permanent folder on your computer (for example `~/Extensions/polyedge-extension`).
 2. **Enable Developer Mode:**
    - Open `chrome://extensions` (or `brave://extensions` / `edge://extensions`).
@@ -40,18 +40,18 @@ To keep **PolyEdge** available without compromising features, we distribute the 
 ### Release Integrity (SHA-256)
 
 ```text
-File:   polyedge-extension-v1.0.0.zip
-SHA256: e2157e18a89e341c9d5eed86f7c40f3b73de56251ec72641dbfa9b860781bf24
+File:   polyedge-extension-v1.0.1.zip
+SHA256: 6b07e6ba41c439cd1492b8a2528bafad7b9d0017a270740d046ff9510303cef6
 ```
 
 Verify locally before loading:
 
 ```bash
 # macOS / Linux
-shasum -a 256 polyedge-extension-v1.0.0.zip
+shasum -a 256 polyedge-extension-v1.0.1.zip
 
 # Windows PowerShell
-Get-FileHash .\polyedge-extension-v1.0.0.zip -Algorithm SHA256
+Get-FileHash .\polyedge-extension-v1.0.1.zip -Algorithm SHA256
 ```
 
 ---
