@@ -25,10 +25,10 @@ To keep **PolyEdge** available without compromising features, we distribute the 
 
 ---
 
-## Quick Install: Chrome, Brave, Arc, Vivaldi or Edge (20 Seconds)
+## Install in Chrome, Brave, Arc, Vivaldi or Edge
 
 1. **Download the latest release ZIP:**
-   - [**Download `polyedge-extension-v1.0.1.zip`**](https://github.com/dovafy-labs/polyedge-extension/releases/download/v1.0.1/polyedge-extension-v1.0.1.zip) (`119 KB`, Manifest V3)
+   - [**Download `polyedge-extension-v1.0.2.zip`**](https://github.com/dovafy-labs/polyedge-extension/releases/download/v1.0.2/polyedge-extension-v1.0.2.zip) (121,049 bytes, Manifest V3)
    - Extract the ZIP into a permanent folder on your computer (for example `~/Extensions/polyedge-extension`).
 2. **Enable Developer Mode:**
    - Open `chrome://extensions` (or `brave://extensions` / `edge://extensions`).
@@ -40,18 +40,18 @@ To keep **PolyEdge** available without compromising features, we distribute the 
 ### Release Integrity (SHA-256)
 
 ```text
-File:   polyedge-extension-v1.0.1.zip
-SHA256: 6b07e6ba41c439cd1492b8a2528bafad7b9d0017a270740d046ff9510303cef6
+File:   polyedge-extension-v1.0.2.zip
+SHA256: 4c7d048f2c4b9c579a635a008c0b17f72e2575fff636ff35925ee997d55e6dfa
 ```
 
 Verify locally before loading:
 
 ```bash
 # macOS / Linux
-shasum -a 256 polyedge-extension-v1.0.1.zip
+shasum -a 256 polyedge-extension-v1.0.2.zip
 
 # Windows PowerShell
-Get-FileHash .\polyedge-extension-v1.0.1.zip -Algorithm SHA256
+Get-FileHash .\polyedge-extension-v1.0.2.zip -Algorithm SHA256
 ```
 
 ---
@@ -63,27 +63,27 @@ Get-FileHash .\polyedge-extension-v1.0.1.zip -Algorithm SHA256
 
 ---
 
-## What PolyEdge Solves
+## What the side panel shows
 
-Displayed prediction-market probabilities show the top-of-book midpoint, not what your dollar order actually pays. On thin books, a `$2,000` market buy routinely suffers `300-800+ bps` of hidden VWAP slippage, turning a positive expected-value thesis into an instant loss.
+A market quote shows one price. Your order can fill at several prices. PolyEdge uses the visible order book to estimate what you would pay or receive for the size you enter.
 
-### 1. Real Entry (`Buy`) & Exit (`Sell`) CLOB Orderbook Walkthrough
-Walks live Polymarket CLOB `asks` and `bids` dollar-by-dollar across `$100`, `$500`, `$2,000`, `$5,000`, and custom USD sizes. Computes exact fill VWAP, dollar slippage loss, **Safe Clip (`<=1%` slippage cap)**, breakeven win-rate shift, and limit-order savings tips.
+### 1. Estimate slippage for your order size
+In this snapshot, a $2,000 buy spans eight price levels. The average price is 87.4¢ per share, compared with a best ask of 86.7¢. The estimated difference is $14.92. A limit order at the best ask may fill partially or remain open.
 
-![VWAP Orderbook Slippage Side Panel](./assets/screenshot-1-vwap-slippage-1280x800.png)
+![A $2,000 example with $14.92 in estimated slippage](./assets/01-depth-1280x800.png)
 
-### 2. Multi-Outcome NegRisk & Binary Complete-Set Arbitrage
-Evaluates multi-candidate and multi-bracket events using executable orderbook quotes instead of stale midpoints, flagging non-exhaustive Augmented NegRisk traps (`Other` catch-all buckets) before capital gets locked.
+### 2. Compare closing times across venues
+These two contracts both show 87.5%, but their closing times are ten hours apart. Check both UTC timestamps, available depth, fees and settlement rules before comparing prices.
+
+![Polymarket and Kalshi closing times ten hours apart](./assets/02-venues-1280x800.png)
+
+### 3. Multi-Outcome NegRisk & Binary Complete-Set Arbitrage
+Review available quotes across outcomes. The panel flags cases where the listed choices may leave out an outcome, such as an “Other” category.
 
 ![NegRisk Complete-Set Arbitrage](./assets/screenshot-2-negrisk-arbitrage-1280x800.png)
 
-### 3. Fee-Adjusted Polymarket vs. Kalshi Cross-Venue Comparison
-Matches equivalent contracts across Polymarket and Kalshi, deducting Kalshi's parabolic taker fee schedule `0.07 * p * (1 - p)` against live orderbook depth rather than naive headline percentages.
-
-![Cross-Venue Polymarket vs Kalshi Spread](./assets/screenshot-3-cross-venue-kalshi-1280x800.png)
-
 ### 4. Smart Crypto Perp Hedge Desk (`BTC` / `ETH` / `SOL`) & Local Watchlist
-Detects bullish/bearish polarity on crypto price prediction markets, computes 3x margin and `0.03%` vs `1.00%` fee savings, and pre-fills unsigned Hyperliquid L1 hedge parameters on [SafePerp](https://safeperp.dovafy.com). Pin up to 6 markets locally for 15-minute toolbar badge alerts.
+For supported BTC, ETH and SOL markets, review an estimated margin and open unsigned parameters on [SafePerp](https://safeperp.dovafy.com). The 0.03% fee shown is an estimate. Check the final rate and cap before signing. Pin up to six markets locally for watchlist alerts.
 
 ![Crypto Perp Hedge Calculator](./assets/screenshot-4-crypto-perp-hedge-1280x800.png)
 
